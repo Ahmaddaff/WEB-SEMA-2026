@@ -10,7 +10,7 @@ export interface AssistantResponse {
   error?: string;
 }
 
-/** Ask the Gemini legal assistant a question grounded on the JDIH catalog. */
+/** Ask the Z.ai GLM legal assistant a question grounded on the JDIH catalog. */
 export async function askAssistant(question: string): Promise<string> {
   const res = await fetch('/api/gemini', {
     method: 'POST',

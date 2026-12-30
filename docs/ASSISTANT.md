@@ -1,21 +1,23 @@
-# Asisten Hukum SEMA (Gemini)
+# Asisten Hukum SEMA (Z.ai GLM)
 
-Fitur tanya-jawab dokumen hukum berbasis Gemini, di-grounding pada katalog
+Fitur tanya-jawab dokumen hukum berbasis Z.ai GLM, di-grounding pada katalog
 JDIH SEMA Amikom Purwokerto.
 
 ## Arsitektur
 
-- `api/gemini.js` — Vercel Serverless Function, memanggil `@google/genai`
-  dengan `systemInstruction` berisi daftar dokumen hukum.
+- `api/gemini.js` — Vercel Serverless Function, memanggil endpoint OpenAI-compatible
+  Z.ai (`/chat/completions`) dengan `system` prompt berisi daftar dokumen hukum.
+- `api/catalogData.js` — katalog ringkas yang dibangkitkan dari `src/data/documentsData.ts`
+  (bisa ditimpa lewat `DOCUMENT_CATALOG`).
 - `src/utils/geminiAssistant.ts` — klien fetch bertipe.
 - `src/components/AssistantPanel.tsx` — panel chat dengan prompt saran.
 - `src/App.tsx` — tombol mengambang + state panel.
 
 ## Konfigurasi
 
-Set `GEMINI_API_KEY` di Secrets / environment. Opsional: `GEMINI_MODEL`
-(default `gemini-2.5-flash`). Tanpa kunci, endpoint mengembalikan `503`
-dan UI menampilkan pesan yang ramah.
+Set `ZAI_API_KEY` di Secrets / environment. Opsional: `ZAI_MODEL` (default
+`glm-4.6`) dan `ZAI_BASE_URL` (default `https://api.z.ai/api/paas/v4`).
+Tanpa kunci, endpoint mengembalikan `503` dan UI menampilkan pesan yang ramah.
 
 ## Batasan
 
